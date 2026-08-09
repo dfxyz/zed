@@ -4268,9 +4268,9 @@ A font family name, or leave unset to inherit the configured `ui_font_family`.
 
 Positive `integer` values or `null` for unlimited tabs
 
-## Middle Click Paste (Linux only)
+## Middle Click Paste
 
-- Description: Enable middle-click paste on Linux
+- Description: Enable middle-click paste on Linux and Windows
 - Setting: `middle_click_paste`
 - Default: `true`
 
