@@ -1441,7 +1441,7 @@ pub(crate) enum DrawPhase {
     Focus,
 }
 
-pub(crate) const PENDING_INPUT_TIMEOUT: Duration = Duration::from_secs(1);
+pub(crate) const PENDING_INPUT_TIMEOUT: Duration = Duration::from_millis(500);
 
 /// Pending input for a potential multi-stroke key binding.
 pub struct PendingInputStatus<'a> {
@@ -10591,7 +10591,7 @@ mod tests {
         cx.simulate_modifiers_change(shift);
         cx.simulate_modifiers_change(Modifiers::default());
         cx.background_executor
-            .advance_clock(Duration::from_millis(500));
+            .advance_clock(crate::PENDING_INPUT_TIMEOUT / 2);
         cx.update(|window, cx| {
             assert!(window.has_pending_keystrokes());
             assert_eq!(view.read(cx).action_count, 0);
